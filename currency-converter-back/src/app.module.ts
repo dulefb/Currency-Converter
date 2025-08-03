@@ -6,10 +6,12 @@ import { ExchangeRatesService } from './exchange-rates/exchange-rates.service';
 import { ExchangeRatesModule } from './exchange-rates/exchange-rates.module';
 import { HttpModule } from '@nestjs/axios';
 import { ScheduleModule } from '@nestjs/schedule';
+import { EmmiterService } from './emmiter/emmiter.service';
+import { RatesGateway } from './rates/rates.gateway';
 
 @Module({
   imports: [ExchangeRatesModule, HttpModule, ScheduleModule.forRoot()],
   controllers: [AppController, ExchangeRatesController],
-  providers: [AppService, ExchangeRatesService],
+  providers: [AppService, ExchangeRatesService, EmmiterService, RatesGateway],
 })
 export class AppModule {}
