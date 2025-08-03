@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ExchangeOfficeComponent } from "../exchange-office/exchange-office.component";
+import { ExchangeOfficeComponent } from "./components/exchange-office/exchange-office.component";
 
 @Component({
   selector: 'app-root',

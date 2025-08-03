@@ -1,8 +1,13 @@
 import { ConnectedSocket, MessageBody, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
-import { Socket } from 'dgram';
-import { Server } from 'http';
+import { Server } from 'socket.io';
 
-@WebSocketGateway(80)
+@WebSocketGateway(8080,{
+  cors:{
+    origin: '*',
+    methods: ['GET' , 'POST'],
+    credentials: true
+  }
+})
 export class RatesGateway {
   @WebSocketServer()
   private server: Server;

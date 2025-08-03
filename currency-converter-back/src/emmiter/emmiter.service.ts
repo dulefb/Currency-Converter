@@ -13,9 +13,10 @@ export class EmmiterService {
 
     }
 
-    @Cron(CronExpression.EVERY_10_SECONDS)
+    @Cron(CronExpression.EVERY_MINUTE)
     handleData(){
         const data = this.exchangeRates.getCachedRates();
         this.ratesGateway.emitData(data);
+        // this.logger.log(data);
     }
 }

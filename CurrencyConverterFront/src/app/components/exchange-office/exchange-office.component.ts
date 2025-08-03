@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { SocketServiceService } from '../socket-service/socket-service.service';
+import { SocketService } from '../../services/socket.service';
 
 @Component({
   selector: 'app-exchange-office',
@@ -11,8 +11,9 @@ import { SocketServiceService } from '../socket-service/socket-service.service';
 export class ExchangeOfficeComponent implements OnInit{
 
   message: any;
+  counter = 0;
 
-  constructor(private socketService: SocketServiceService) {}
+  constructor(private socketService: SocketService) {}
 
   ngOnInit() {
     this.socketService.listenForData().subscribe((data) => {
