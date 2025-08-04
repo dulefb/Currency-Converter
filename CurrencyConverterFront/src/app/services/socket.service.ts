@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
+import { ApplicationRef, Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { io, Socket } from 'socket.io-client';
 import { Observable } from 'rxjs';
+import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
@@ -9,11 +10,13 @@ export class SocketService {
 
    private socket?: Socket;
 
-  constructor() {
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
     try{
-      this.socket = io('http://localhost:8080',{
-        transports:['websocket'],
-      });
+      if(isPlatformBrowser(platformId)){
+        this.socket = io('http://localhost:8080',{
+          transports:['websocket'],
+        });
+      }
     }
     catch(err){
       console.error(err);
@@ -28,5 +31,33 @@ export class SocketService {
         });
       }
     });
+  }
+
+  listenForPushNo(): Observable<any>{
+    return new Observable((observer)=>{
+      if(this.socket){
+        this.socket.on('pushNo1',(data)=>{
+          observer.next(data);
+        });
+      }
+    });
+  }
+
+  connectSocket(){
+    try{
+      this.socket?.connect();
+    }
+    catch(err){
+      console.error(err);
+    }
+  }
+
+  disconnectSocket(){
+    try{
+      this.socket?.disconnect();
+    }
+    catch(err){
+      console.error(err);
+    }
   }
 }

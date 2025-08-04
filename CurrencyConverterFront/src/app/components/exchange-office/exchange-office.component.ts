@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { SocketService } from '../../services/socket.service';
+import { Observable, Subscribable, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-exchange-office',
@@ -11,15 +12,28 @@ import { SocketService } from '../../services/socket.service';
 export class ExchangeOfficeComponent implements OnInit{
 
   message: any;
-  counter = 0;
 
-  constructor(private socketService: SocketService) {}
+  constructor(private socketService: SocketService) {
+
+  }
 
   ngOnInit() {
     this.socketService.listenForData().subscribe((data) => {
       console.log('Primljeno:', data);
       this.message = data;
     });
+
+    this.socketService.listenForPushNo().subscribe((data)=>{
+      console.log(data);
+    })
+  }
+
+  connectSocket(){
+    this.socketService.connectSocket();
+  }
+
+  disconnectSocket(){
+    this.socketService.disconnectSocket();
   }
 
 }

@@ -20,7 +20,6 @@ export class ExchangeRatesService {
     async updateCurrencies(){
         try{
             const response = await firstValueFrom(this.httpService.get(config.currencyApi+"v1/currencies"));
-            // this.logger.log(response.data);
             this.currencies = response.data;
         }
         catch(err){
@@ -32,7 +31,6 @@ export class ExchangeRatesService {
     async updateRates(){
         try{
             const response = await firstValueFrom(this.httpService.get(config.currencyApi+"v1/latest"));
-            // this.logger.log(response.data);
             this.latestRates = response.data;
         }
         catch(err){

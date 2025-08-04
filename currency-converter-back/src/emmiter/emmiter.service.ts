@@ -9,14 +9,10 @@ export class EmmiterService {
 
     private readonly logger = new Logger(EmmiterService.name);
 
-    constructor(private ratesGateway:RatesGateway, private exchangeRates:ExchangeRatesService){
+    constructor(private ratesGateway:RatesGateway, private exchangeRates:ExchangeRatesService){}
 
-    }
-
-    @Cron(CronExpression.EVERY_MINUTE)
     handleData(){
         const data = this.exchangeRates.getCachedRates();
-        this.ratesGateway.emitData(data);
-        // this.logger.log(data);
+        this.ratesGateway.emitData(null,data);
     }
 }
