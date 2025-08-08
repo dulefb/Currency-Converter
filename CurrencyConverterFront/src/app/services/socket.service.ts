@@ -15,6 +15,9 @@ export class SocketService {
       if(isPlatformBrowser(platformId)){
         this.socket = io('http://localhost:8080',{
           transports:['websocket'],
+          timeout:10000,
+          reconnectionAttempts:5,
+          retries:5
         });
       }
     }
@@ -59,5 +62,9 @@ export class SocketService {
     catch(err){
       console.error(err);
     }
+  }
+
+  socketIsActive(){
+    return this.socket?.active;
   }
 }

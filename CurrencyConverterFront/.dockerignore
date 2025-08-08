@@ -1,0 +1,12 @@
+# Ignoriši node_modules (biće instalirano u image-u)
+node_modules
+# Ignoriši dist (biće kreiran tokom build-a)
+dist
+# Angular cache
+.angular
+# Git i dokumentacija
+.git
+.gitignore
+README.md
+Dockerfile
+nginx.conf
