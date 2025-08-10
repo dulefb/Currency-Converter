@@ -56,4 +56,15 @@ export class ExchangeRatesService {
             this.logger.error(err);
         }
     }
+
+    async specificDateCurrency(date:string){
+        try{
+            //Format slanja datuma je 'yyyy-mm-dd'!
+            const response = await firstValueFrom(this.httpService.get(`${config.currencyApi}v1/${date}`));
+            return response.data;
+        }
+        catch(err){
+            this.logger.error(err);
+        }
+    }
 }

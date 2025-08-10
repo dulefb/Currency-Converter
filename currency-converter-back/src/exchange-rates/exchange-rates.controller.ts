@@ -27,4 +27,10 @@ export class ExchangeRatesController {
     convertCurrency(@Param('from') from:string, @Param('to') to:string, @Param('amount') amount:number){
         return this.exchangeRatesService.convertRates(from,to,amount);
     }
+
+    @Get('specific-date/:date')
+    getCurrencyFromSpecificDate(@Param('date') date:string){
+        //Format slanja datuma je 'yyyy-mm-dd'!
+        return this.exchangeRatesService.specificDateCurrency(date);
+    }
 }

@@ -8,10 +8,18 @@ import { HttpModule } from '@nestjs/axios';
 import { ScheduleModule } from '@nestjs/schedule';
 import { EmmiterService } from './emmiter/emmiter.service';
 import { RatesGateway } from './rates/rates.gateway';
+import { UserController } from './user/user.controller';
+import { UserService } from './user/user.service';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { configService } from './TypeormConfig/config.service';
 
 @Module({
-  imports: [ExchangeRatesModule, HttpModule, ScheduleModule.forRoot()],
-  controllers: [AppController, ExchangeRatesController],
-  providers: [AppService, ExchangeRatesService, EmmiterService, RatesGateway],
+  imports: [ExchangeRatesModule,
+    HttpModule,
+    ScheduleModule.forRoot(),
+    TypeOrmModule.forRootAsync(configService.getTypeOrmConfig())
+  ],
+  controllers: [AppController, ExchangeRatesController, UserController],
+  providers: [AppService, ExchangeRatesService, EmmiterService, RatesGateway, UserService],
 })
 export class AppModule {}
