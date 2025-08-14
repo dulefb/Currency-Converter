@@ -1,0 +1,19 @@
+{
+  "type": "postgres",
+  "host": "localhost",
+  "port": 5432,
+  "username": "dule",
+  "password": "dule123",
+  "database": "exchangeoff",
+  "autoLoadEntities": true,
+  "synchronize": false,
+  "logging": true,
+  "entities": [
+    "D:\\projekti\\Currency-Converter\\currency-converter-back\\src\\**\\*.entity{.ts,.js}"
+  ],
+  "migrationsTableName": "migration",
+  "migrations": [
+    "D:\\projekti\\Currency-Converter\\currency-converter-back\\src\\TypeormConfig/migrations/*{.ts,.js}"
+  ],
+  "ssl": false
+}

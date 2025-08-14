@@ -50,9 +50,12 @@ export class ConfigService {
       password: this.get('POSTGRES_PASSWORD'),
       database: this.get('POSTGRES_DB'),
       autoLoadEntities: true,
-      synchronize: true, // Samo za razvoj!
+      synchronize: false, // True ako je dev, false ako ima migracije i prod...
       logging: !this.isProduction(),
       entities: [join(__dirname, '/../**/*.entity{.ts,.js}')],
+      migrationsTableName: 'migration',
+      migrations: [__dirname + '/migrations/*{.ts,.js}'],
+      ssl: this.isProduction(),
     };
   }
 }

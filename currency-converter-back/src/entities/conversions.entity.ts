@@ -8,7 +8,7 @@ export class Conversions{
 
     @ManyToOne(() => User,user => user.id)
     @JoinColumn()
-    user:string;
+    user:User;
 
     @Column({ type:'varchar', length:3 })
     from_currency:string;
