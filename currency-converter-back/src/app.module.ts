@@ -8,11 +8,19 @@ import { HttpModule } from '@nestjs/axios';
 import { ScheduleModule } from '@nestjs/schedule';
 import { EmmiterService } from './emmiter/emmiter.service';
 import { RatesGateway } from './rates/rates.gateway';
-import { UserController } from './user/user.controller';
-import { UserService } from './user/user.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { configService } from './TypeormConfig/config.service';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ConversionsController } from './conversions/conversions.controller';
+import { ConversionsService } from './conversions/conversions.service';
+import { ConversionsModule } from './conversions/conversions.module';
+import { UserController } from './user/user.controller';
+import { UserService } from './user/user.service';
+import { UserModule } from './user/user.module';
+import { User } from './entities/user.entity';
+import { Currencies } from './entities/currencies.entity';
+import { Conversions } from './entities/conversions.entity';
+import { ExchangeRates } from './entities/exchangerates.entity';
 
 @Module({
   imports: [ExchangeRatesModule,
@@ -22,8 +30,11 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
       isGlobal:true
     }),
     TypeOrmModule.forRoot(configService.getTypeOrmConfig()),
+    UserModule,
+    ConversionsModule,
+    TypeOrmModule.forFeature([User,Currencies,Conversions,ExchangeRates])
   ],
-  controllers: [AppController, ExchangeRatesController, UserController],
-  providers: [AppService, ExchangeRatesService, EmmiterService, RatesGateway, UserService],
+  controllers: [AppController, ExchangeRatesController, UserController, ConversionsController],
+  providers: [AppService, ExchangeRatesService, EmmiterService, RatesGateway, UserService, ConversionsService],
 })
 export class AppModule {}

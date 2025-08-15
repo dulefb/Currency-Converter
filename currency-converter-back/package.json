@@ -21,7 +21,7 @@
     "pretypeorm": "(del ormconfig.json || :) && (ts-node -r tsconfig-paths/register src/scripts/write-type-orm-config.ts) && (ts-node ./src/scripts/create-database.ts)",
     "typeorm": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js",
     "typeorm:migration:generate": "npm run typeorm -- migration:generate ./src/migrations/InitSchema -d ./src/data-source.ts",
-    "typeorm:migration:run": "npm run typeorm -- migration:run"
+    "typeorm:migration:run": "npm run typeorm -- migration:run -d ./src/data-source.ts"
   },
   "dependencies": {
     "@nestjs/axios": "^4.0.1",
@@ -34,6 +34,8 @@
     "@nestjs/typeorm": "^10.0.2",
     "@nestjs/websockets": "^10.1.5",
     "axios": "^1.11.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
     "dotenv": "^17.2.1",
     "pg": "^8.16.3",
     "reflect-metadata": "^0.2.0",
