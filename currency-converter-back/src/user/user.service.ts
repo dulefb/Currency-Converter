@@ -4,6 +4,7 @@ import { User } from 'src/entities/user.entity';
 import { Repository } from 'typeorm';
 import { CreateUserDTO } from './dto/createUserDTO';
 import { hashPassword, verifyPassword } from 'src/scripts/argon-hash';
+import { UpdateUserDTO } from './dto/updateUserDTO';
 
 @Injectable()
 export class UserService {
@@ -36,6 +37,7 @@ export class UserService {
     }
 
     public async checkUser(email:string, password:string){
+        console.log(email,password);
         const resp = await this.repo.findOneBy({ email: email });
 
         if(resp===null)
@@ -47,6 +49,40 @@ export class UserService {
             throw new HttpException('Incorrect password, try again',HttpStatus.BAD_REQUEST);
         }
 
-        return resp;
+        return true;
+    }
+
+    public async deleteUserByID(id:number){
+
+        const exists = await this.repo.findOneBy({ id:id });
+        if(exists===null)
+            throw new HttpException('User was not found.', HttpStatus.BAD_REQUEST);
+
+        const resp = await this.repo.delete({ id:id });
+        if(resp.affected!==1)
+            throw new HttpException('A problem occured...',HttpStatus.INTERNAL_SERVER_ERROR);
+
+        return HttpStatus.OK;
+    }
+
+    public async updateUser(user:UpdateUserDTO){
+
+        const exists = await this.repo.findOneBy({ id:user.id });
+        if(exists===null)
+            throw new HttpException('User was not found.', HttpStatus.BAD_REQUEST);
+
+        const newUser:UpdateUserDTO={
+            id:user.id,
+            name:user.name,
+            lastname:user.lastname,
+            email:user.email,
+            password:(user.password) ? await hashPassword(user.password) : undefined
+        }
+
+        const resp = await this.repo.update( { id:newUser.id }, newUser);
+        if(resp.affected!==1)
+            throw new HttpException('A problem occured...',HttpStatus.INTERNAL_SERVER_ERROR);
+
+        return HttpStatus.OK;
     }
 }
