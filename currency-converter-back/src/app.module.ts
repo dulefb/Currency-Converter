@@ -21,6 +21,8 @@ import { User } from './entities/user.entity';
 import { Currencies } from './entities/currencies.entity';
 import { Conversions } from './entities/conversions.entity';
 import { ExchangeRates } from './entities/exchangerates.entity';
+import { CurrenciesController } from './currencies/currencies.controller';
+import { CurrenciesModule } from './currencies/currencies.module';
 
 @Module({
   imports: [ExchangeRatesModule,
@@ -32,9 +34,10 @@ import { ExchangeRates } from './entities/exchangerates.entity';
     TypeOrmModule.forRoot(configService.getTypeOrmConfig()),
     UserModule,
     ConversionsModule,
-    TypeOrmModule.forFeature([User,Currencies,Conversions,ExchangeRates])
+    TypeOrmModule.forFeature([User,Currencies,Conversions,ExchangeRates]),
+    CurrenciesModule
   ],
-  controllers: [AppController, ExchangeRatesController, UserController, ConversionsController],
+  controllers: [AppController, ExchangeRatesController, UserController, ConversionsController, CurrenciesController],
   providers: [AppService, ExchangeRatesService, EmmiterService, RatesGateway, UserService, ConversionsService],
 })
 export class AppModule {}

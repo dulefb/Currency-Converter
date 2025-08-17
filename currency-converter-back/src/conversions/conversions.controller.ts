@@ -8,7 +8,7 @@ export class ConversionsController {
         
     }
 
-    @Get()
+    @Get('get-all-conversions')
     public async getAll(){
         return "Wello Horld";
     }

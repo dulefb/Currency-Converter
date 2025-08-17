@@ -3,6 +3,8 @@ import { HttpService } from '@nestjs/axios';
 import { Cron, CronExpression } from "@nestjs/schedule";
 import { first, firstValueFrom } from 'rxjs';
 import { config } from 'src/app.config';
+import { CurrenciesService } from 'src/currencies/currencies.service';
+import { CreateCurrencyDTO } from 'src/currencies/dto/createCurrencyDTO';
 
 @Injectable()
 export class ExchangeRatesService {
@@ -11,7 +13,7 @@ export class ExchangeRatesService {
     private currencies:any = null;
     private readonly logger = new Logger(ExchangeRatesService.name);
 
-    constructor(private httpService: HttpService){
+    constructor(private httpService: HttpService, private currService: CurrenciesService){
         this.updateCurrencies();
         this.updateRates();
     }
@@ -20,6 +22,12 @@ export class ExchangeRatesService {
     async updateCurrencies(){
         try{
             const response = await firstValueFrom(this.httpService.get(config.currencyApi+"v1/currencies"));
+            //transformacija iz objekat dobijenih valuta i njihovih kodova u niz objekata
+            const arrayOfCurrencies:CreateCurrencyDTO[] = await Object.entries(response.data).map((value)=>({
+                code:value[0],
+                name:<string>value[1],
+            }));
+            this.currService.updateCurrencies(arrayOfCurrencies)
             this.currencies = response.data;
         }
         catch(err){

@@ -9,6 +9,4 @@ export class ConversionsService {
     constructor(@InjectRepository(Conversions) private readonly repo: Repository<Conversions>){
 
     }
-
-    
 }
