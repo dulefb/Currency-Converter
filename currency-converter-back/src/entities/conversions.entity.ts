@@ -16,13 +16,13 @@ export class Conversions{
     @Column({ type:'varchar', length:3 })
     to_currency:string;
 
-    @Column({ type:'decimal', precision:3})
+    @Column({ type:'decimal'})
     amount:number;
 
-    @Column({ type:'decimal', precision:3})
+    @Column({ type:'decimal'})
     converted:number;
 
-    @Column({ type:'decimal' ,precision:3})
+    @Column({ type:'decimal'})
     rate_used:number;
 
     @CreateDateColumn()

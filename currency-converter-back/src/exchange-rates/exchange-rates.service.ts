@@ -52,7 +52,7 @@ export class ExchangeRatesService {
                 target:value[0],
                 rate:parseFloat((<number>value[1]).toFixed(3)),
             }));
-            this.repo.save(arrayOfRatesWithEuroBase);
+            await this.repo.save(arrayOfRatesWithEuroBase);
         }
         catch(err){
             this.logger.log(err);
