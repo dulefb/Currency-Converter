@@ -9,28 +9,28 @@ export class ExchangeRatesController {
     }
 
     @Get()
-    getHelloWorld(){
+    async getHelloWorld(){
         return "Hello World!";
     }
 
-    @Get('currencies')
-    getCurrencies(){
-        return this.exchangeRatesService.getCachedCurrencies();
-    }
-
-    @Get('rates')
-    getRates(){
-        return this.exchangeRatesService.getCachedRates();
+    @Get('todays-rates')
+    async getRates(){
+        return this.exchangeRatesService.getRatesFromToday();
     }
 
     @Get('convert/:from/:to/:amount')
-    convertCurrency(@Param('from') from:string, @Param('to') to:string, @Param('amount') amount:number){
+    async convertCurrency(@Param('from') from:string, @Param('to') to:string, @Param('amount') amount:number){
         return this.exchangeRatesService.convertRates(from,to,amount);
     }
 
     @Get('specific-date/:date')
-    getCurrencyFromSpecificDate(@Param('date') date:string){
+    async getCurrencyFromSpecificDate(@Param('date') date:string){
         //Format slanja datuma je 'yyyy-mm-dd'!
         return this.exchangeRatesService.specificDateCurrency(date);
+    }
+    
+    @Get('base-currency/:code')
+    async getRatesWithBaseCurrency(@Param('code') code:string){
+        return this.exchangeRatesService.getRatesWithBaseCurrency(code);
     }
 }

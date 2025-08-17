@@ -11,7 +11,7 @@ export class ExchangeRates{
     @Column({ type:'varchar', length:3})
     target:string;
 
-    @Column({ type:'decimal', precision:3})
+    @Column({ type:'decimal'})
     rate:number;
 
     @CreateDateColumn()

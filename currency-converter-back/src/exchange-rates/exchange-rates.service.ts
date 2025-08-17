@@ -5,6 +5,10 @@ import { first, firstValueFrom } from 'rxjs';
 import { config } from 'src/app.config';
 import { CurrenciesService } from 'src/currencies/currencies.service';
 import { CreateCurrencyDTO } from 'src/currencies/dto/createCurrencyDTO';
+import { Repository } from 'typeorm';
+import { ExchangeRates } from 'src/entities/exchangerates.entity';
+import { InjectRepository } from '@nestjs/typeorm';
+import { CreateRatesDTO } from './dto/createRatesDTO';
 
 @Injectable()
 export class ExchangeRatesService {
@@ -13,12 +17,15 @@ export class ExchangeRatesService {
     private currencies:any = null;
     private readonly logger = new Logger(ExchangeRatesService.name);
 
-    constructor(private httpService: HttpService, private currService: CurrenciesService){
+    constructor(private httpService: HttpService,
+        private currService: CurrenciesService,
+        @InjectRepository(ExchangeRates) private readonly repo:Repository<ExchangeRates>){
+
         this.updateCurrencies();
         this.updateRates();
     }
 
-    @Cron(CronExpression.EVERY_12_HOURS)
+    @Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)
     async updateCurrencies(){
         try{
             const response = await firstValueFrom(this.httpService.get(config.currencyApi+"v1/currencies"));
@@ -35,11 +42,17 @@ export class ExchangeRatesService {
         }
     }
 
-    @Cron(CronExpression.EVERY_12_HOURS)
+    @Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)
     async updateRates(){
         try{
             const response = await firstValueFrom(this.httpService.get(config.currencyApi+"v1/latest"));
             this.latestRates = response.data;
+            const arrayOfRatesWithEuroBase:CreateRatesDTO[] = await Object.entries(response.data.rates).map((value)=>({
+                base:<string>response.data.base,
+                target:value[0],
+                rate:parseFloat((<number>value[1]).toFixed(3)),
+            }));
+            this.repo.save(arrayOfRatesWithEuroBase);
         }
         catch(err){
             this.logger.log(err);
@@ -73,6 +86,29 @@ export class ExchangeRatesService {
         }
         catch(err){
             this.logger.error(err);
+        }
+    }
+
+    async getRatesWithBaseCurrency(currencyCode:string){
+        try{
+            const response = await firstValueFrom(this.httpService.get(`${config.currencyApi}v1/latest?base=${currencyCode}`));
+            return response.data;
+        }
+        catch(err){
+            this.logger.log(err);
+        }
+    }
+
+    async getRatesFromToday(){
+        try{
+            const response = await this.repo
+                                    .createQueryBuilder('exchange_rates')
+                                    .where("DATE(exchange_rates.created_at)= :date",{date:new Date().toISOString().split("T")[0]})
+                                    .getMany();
+            return response;
+        }
+        catch(err){
+            this.logger.log(err);
         }
     }
 }
