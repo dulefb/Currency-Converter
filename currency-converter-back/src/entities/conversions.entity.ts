@@ -6,7 +6,7 @@ export class Conversions{
     @PrimaryGeneratedColumn()
     id:number;
 
-    @ManyToOne(() => User,user => user.id)
+    @ManyToOne(() => User,user => user.conversions)
     @JoinColumn()
     user:User;
 

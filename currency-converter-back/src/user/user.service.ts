@@ -18,6 +18,11 @@ export class UserService {
     }
 
     public async createUser(user: CreateUserDTO){
+
+        const userWithSameEmail = await this.repo.findOneBy({email:user.email});
+        if(userWithSameEmail)
+            throw new HttpException('This email is already taken, please try different one...',HttpStatus.BAD_REQUEST);
+
         const newUser:CreateUserDTO = {
             name: user.name,
             lastname: user.lastname,

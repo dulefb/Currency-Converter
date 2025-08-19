@@ -1,6 +1,7 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { ConversionsService } from './conversions.service';
 import { CreateConversionDTO } from './dto/createConversionDTO';
+import { GetUserDTO } from 'src/user/dto/getUserDTO';
 
 @Controller('conversions')
 export class ConversionsController {
@@ -9,13 +10,23 @@ export class ConversionsController {
         
     }
 
-    @Get('get-all-conversions')
+    @Get('get-all')
     public async getAll(){
-        return "Wello Horld";
+        return this.conversionsService.getAllConversions();
     }
 
-    @Post('create-conversion')
+    @Post('create')
     public async createConversion(@Body() conversion: CreateConversionDTO){
         return await this.conversionsService.createConversion(conversion);
+    }
+
+    @Get('get-from-user/:id')
+    public async getConversionFromUserById(@Param('id') userId:number){
+        return await this.conversionsService.getConversionsFromUserById(userId);
+    }
+
+    @Get('get-from-user/')
+    public async getConversionFromUser(user:GetUserDTO){
+        return await this.conversionsService.getConversionsFromUser(user);
     }
 }

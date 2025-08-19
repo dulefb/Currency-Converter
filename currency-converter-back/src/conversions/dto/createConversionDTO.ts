@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsNumber, IsObject, IsString, Length } from "class-validator";
+import { IsNotEmpty, IsNumber, IsObject, IsOptional, IsString, Length } from "class-validator";
 import { User } from "src/entities/user.entity";
 
 export class CreateConversionDTO{
@@ -17,14 +17,13 @@ export class CreateConversionDTO{
     to_currency:string;
 
     @IsNotEmpty()
-    @IsNumber()
     amount:number;
 
-    @IsNotEmpty()
-    @IsNumber()
+    //converted ce da se racuna u servisu...
+    @IsOptional()
+    // @IsNumber()
     converted:number;
 
-    @IsNotEmpty()
-    @IsNumber()
+    @IsOptional()
     rate_used:number;
 }

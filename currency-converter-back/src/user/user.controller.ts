@@ -11,12 +11,12 @@ export class UserController {
 
     }
 
-    @Get('get-all-users')
+    @Get('get-all')
     public async getAllUsers(){
         return await this.userService.getAll();
     }
 
-    @Post('create-user')
+    @Post('create')
     @UsePipes(new ValidationPipe())
     public async postUser(@Body() user:CreateUserDTO){
 
@@ -40,12 +40,12 @@ export class UserController {
         return await this.userService.checkUser(user.email,user.password);
     }
 
-    @Delete('delete-user/:id')
+    @Delete('delete/:id')
     public async deleteUserByID(@Param('id') id:string){
         return await this.userService.deleteUserByID(parseInt(id));
     }
 
-    @Put('update-user')
+    @Put('update')
     @UsePipes(new ValidationPipe())
     public async updateUser(@Body() user:UpdateUserDTO){
         return await this.userService.updateUser(user);

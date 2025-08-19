@@ -89,10 +89,15 @@ export class ExchangeRatesService {
         }
     }
 
-    async getRatesWithBaseCurrency(currencyCode:string){
+    async getRatesWithBaseCurrency(currencyCode:string): Promise<CreateRatesDTO[]>{
         try{
             const response = await firstValueFrom(this.httpService.get(`${config.currencyApi}v1/latest?base=${currencyCode}`));
-            return response.data;
+            const arrayOfRatesWithDifferentBase:CreateRatesDTO[] = await Object.entries(response.data.rates).map((value)=>({
+                base:<string>response.data.base,
+                target:value[0],
+                rate:parseFloat((<number>value[1]).toFixed(3)),
+            }));
+            return arrayOfRatesWithDifferentBase;
         }
         catch(err){
             this.logger.log(err);
