@@ -34,11 +34,11 @@ export class UserController {
         return await this.userService.getUserByEmail(email);
     }
 
-    @Get('check')
-    @UsePipes(new ValidationPipe())
-    public async checkUserCredentials(@Body() user:CheckUserDTO){
-        return await this.userService.checkUser(user.email,user.password);
-    }
+    // @Get('check')
+    // @UsePipes(new ValidationPipe())
+    // public async checkUserCredentials(@Body() user:CheckUserDTO){
+    //     return await this.userService.checkUser(user.email,user.password);
+    // }
 
     @Delete('delete/:id')
     public async deleteUserByID(@Param('id') id:string){

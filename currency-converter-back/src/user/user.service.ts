@@ -5,6 +5,8 @@ import { Repository } from 'typeorm';
 import { CreateUserDTO } from './dto/createUserDTO';
 import { hashPassword, verifyPassword } from 'src/scripts/argon-hash';
 import { UpdateUserDTO } from './dto/updateUserDTO';
+import { AuthUserDTO } from 'src/auth/dto/authUserDTO';
+import { MessageBody } from 'src/auth/dto/messageBodyDTO';
 
 @Injectable()
 export class UserService {
@@ -41,20 +43,22 @@ export class UserService {
         return await this.repo.findOneBy({ email:email });
     }
 
-    public async checkUser(email:string, password:string){
-        console.log(email,password);
-        const resp = await this.repo.findOneBy({ email: email });
+    public async checkUser({username, password}: AuthUserDTO){
+        console.log(username,password);
+        const resp = await this.repo.findOneBy({ email: username });
 
-        if(resp===null)
-            throw new HttpException('User was not found, check your email.', HttpStatus.BAD_REQUEST);
+        if(resp===null){
+            return new MessageBody('User was not found, check your email.',false,HttpStatus.BAD_REQUEST);
+        }
 
 
         const verify = await verifyPassword(resp.password,password);
         if(!verify){
-            throw new HttpException('Incorrect password, try again',HttpStatus.BAD_REQUEST);
+            return new MessageBody('Incorrect password, try again',false,HttpStatus.BAD_REQUEST);
         }
 
-        return true;
+        return new MessageBody('Valid credentials...',true,HttpStatus.ACCEPTED)
+        
     }
 
     public async deleteUserByID(id:number){
