@@ -1,6 +1,10 @@
-import { Body, Controller, HttpException, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpException, Post, Req, Request, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { AuthUserDTO } from './dto/authUserDTO';
+import { AuthGuard } from '@nestjs/passport';
+import { LocalGuard } from './guards/local.guard';
+// import { Request } from 'express';
+import { JwtAuthGuard } from './guards/jwt.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -10,12 +14,25 @@ export class AuthController {
     }
     
     @Post('login')
-    async login(@Body() authUser: AuthUserDTO){
-        const validation = await this.authService.validateUser(authUser);
+    @UseGuards(LocalGuard)
+    async login(@Request() req, @Body() authUser: AuthUserDTO){
 
-        if(!validation)
-            throw new HttpException(validation.message,validation.statusCode);
+        //nije potrebno da se validira user, LocalGurad invokuje LocalStrategy koji ce sam da validira usera.
+        // console.log(req.user);
+        // const validation = await this.authService.validateUser(authUser);
 
-        return validation;
+        // if(!validation)
+        //     throw new HttpException(validation.message,validation.statusCode);
+
+        // return validation;
+
+    }
+
+    @Get('status')
+    @UseGuards(JwtAuthGuard)
+    async checkUser(@Request() req){
+        //U header-u, kada se sa client strane salje request, dodati novi header
+        // 'Authorization': 'Bearer <ovde ide token koji je vracen sa servera>';
+        return req.user;
     }
 }
