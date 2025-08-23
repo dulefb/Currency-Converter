@@ -52,8 +52,12 @@ export class RatesGateway implements OnGatewayConnection,OnGatewayDisconnect{
     });
 
     //push notifikacija koja nasumicno salje povezanim klijentima iz niza obavestenje...
+    //
     // if(this.connectedClients.find((value,index)=>index===1)){
     //   this.server.to(this.connectedClients[Math.round(Math.random()*10)%2].id).emit('pushNo1','Ovo je push notifikacija');
     // }
+
+    //Cron koji izvrsava funkciju na svakih 10 sekundi je samo primer kako bi se koristile push notifikacije za nasumicne koristnike
+    //U prod verziji bi to bio neki event namenjen nekom koiristniku do kog treba da dospe obavestenje.
   }
 }
