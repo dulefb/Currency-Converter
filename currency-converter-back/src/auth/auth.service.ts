@@ -13,7 +13,8 @@ export class AuthService {
     async validateUser(authUser: AuthUserDTO){
         const checkStatus = await this.userService.checkUser(authUser)
         if(checkStatus.status){
-            const token = this.jwtService.sign({...authUser});
+            const {password, ...signUser} = checkStatus.body;
+            const token = this.jwtService.sign({...signUser});
             checkStatus.token=token;
         }
 

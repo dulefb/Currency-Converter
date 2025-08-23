@@ -1,5 +1,6 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get, Param, UseGuards } from '@nestjs/common';
 import { ExchangeRatesService } from './exchange-rates.service';
+import { JwtAuthGuard } from 'src/auth/guards/jwt.guard';
 
 @Controller('exchange-rates')
 export class ExchangeRatesController {

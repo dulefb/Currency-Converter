@@ -5,13 +5,14 @@ export class MessageBody{
     message:string;
     status:boolean;
     statusCode:HttpStatus;
+    body?:any;
     token?:string;
 
-    constructor(message:string,status:boolean,statusCode:HttpStatus,token?:string){
+    constructor(message:string,status:boolean,statusCode:HttpStatus,body?:any){
         this.message = message;
         this.status = status;
         this.statusCode = statusCode;
-        this.token = token;
+        this.body = body;
     }
     
 }

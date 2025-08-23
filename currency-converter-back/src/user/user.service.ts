@@ -57,7 +57,7 @@ export class UserService {
             return new MessageBody('Incorrect password, try again',false,HttpStatus.BAD_REQUEST);
         }
 
-        return new MessageBody('Valid credentials...',true,HttpStatus.ACCEPTED)
+        return new MessageBody('Valid credentials...',true,HttpStatus.ACCEPTED,resp);
         
     }
 

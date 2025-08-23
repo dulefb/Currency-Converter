@@ -1,8 +1,13 @@
-import { Body, Controller, Delete, Get, Param, Post, Put, Query, UsePipes, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put, Query, UseGuards, UsePipes, ValidationPipe } from '@nestjs/common';
 import { UserService } from './user.service';
 import { CreateUserDTO } from './dto/createUserDTO';
 import { CheckUserDTO } from './dto/checkUserDTO';
 import { UpdateUserDTO } from './dto/updateUserDTO';
+import { AuthUserDTO } from 'src/auth/dto/authUserDTO';
+import { AuthGuard } from '@nestjs/passport';
+import { LocalGuard } from 'src/auth/guards/local.guard';
+import { JwtAuthGuard } from 'src/auth/guards/jwt.guard';
+import { AuthService } from 'src/auth/auth.service';
 
 @Controller('user')
 export class UserController {
@@ -12,16 +17,18 @@ export class UserController {
     }
 
     @Get('get-all')
+    @UseGuards(JwtAuthGuard)
     public async getAllUsers(){
         return await this.userService.getAll();
     }
 
-    @Post('create')
-    @UsePipes(new ValidationPipe())
-    public async postUser(@Body() user:CreateUserDTO){
+    // @Post('create')
+    // @UsePipes(new ValidationPipe())
+    // @UseGuards(LocalGuard)
+    // public async postUser(@Body() user:CreateUserDTO){
 
-        return await this.userService.createUser(user);
-    }
+    //     return await this.userService.createUser(user);
+    // }
 
     @Get('id/:id')
     public async getUserByID(@Param('id') id:string){
@@ -34,11 +41,12 @@ export class UserController {
         return await this.userService.getUserByEmail(email);
     }
 
-    // @Get('check')
-    // @UsePipes(new ValidationPipe())
-    // public async checkUserCredentials(@Body() user:CheckUserDTO){
-    //     return await this.userService.checkUser(user.email,user.password);
-    // }
+    @Get('check')
+    @UsePipes(new ValidationPipe())
+    @UseGuards(LocalGuard)
+    public async checkUserCredentials(@Body() user:AuthUserDTO){
+        // return await this.authService.validateUser(user);
+    }
 
     @Delete('delete/:id')
     public async deleteUserByID(@Param('id') id:string){
