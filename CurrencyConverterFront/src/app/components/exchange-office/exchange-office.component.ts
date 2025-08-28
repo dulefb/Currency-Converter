@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { SocketService } from '../../services/socket.service';
 import { Observable, Subscribable, Subscription } from 'rxjs';
 
@@ -9,7 +9,7 @@ import { Observable, Subscribable, Subscription } from 'rxjs';
   templateUrl: './exchange-office.component.html',
   styleUrl: './exchange-office.component.css'
 })
-export class ExchangeOfficeComponent implements OnInit{
+export class ExchangeOfficeComponent implements OnInit, OnDestroy{
 
   message: any;
 
@@ -26,6 +26,10 @@ export class ExchangeOfficeComponent implements OnInit{
     this.socketService.listenForPushNo().subscribe((data)=>{
       console.log(data);
     })
+  }
+  
+  ngOnDestroy(): void {
+    
   }
 
   connectSocket(){

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fullscreen div</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    .fullscreen {
+      width: 100vw;   /* cela širina ekrana */
+      height: 100vh;  /* cela visina ekrana */
+      background: lightblue;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .content {
+      margin-top: 200vh; /* samo da dodamo prostora za skrol */
+    }
+  </style>
+</head>
+<body>
+  <div class="fullscreen">
+    <h1>Ovo je fullscreen div</h1>
+  </div>
+
+  <div class="content">
+    <p>Ovde ima dodatnog sadržaja dole 👇</p>
+    <p>Skroluj i videćeš da fullscreen div ne ide dalje od visine ekrana.</p>
+  </div>
+</body>
+</html>
