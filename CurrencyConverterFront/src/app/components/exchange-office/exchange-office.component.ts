@@ -3,11 +3,9 @@ import { SocketService } from '../../services/socket.service';
 import { Observable, Subscribable, Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-exchange-office',
-  standalone: true,
-  imports: [],
-  templateUrl: './exchange-office.component.html',
-  styleUrl: './exchange-office.component.css'
+    selector: 'app-exchange-office',
+    templateUrl: './exchange-office.component.html',
+    styleUrl: './exchange-office.component.css'
 })
 export class ExchangeOfficeComponent implements OnInit, OnDestroy{
 

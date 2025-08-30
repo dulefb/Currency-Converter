@@ -4,11 +4,10 @@ import { ExchangeOfficeComponent } from "./components/exchange-office/exchange-o
 import { DashboardComponent } from "./components/dashboard/dashboard.component";
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet, DashboardComponent],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+    selector: 'app-root',
+    imports: [RouterOutlet, DashboardComponent],
+    templateUrl: './app.component.html',
+    styleUrl: './app.component.css'
 })
 export class AppComponent {
   title = 'CurrencyConverterFront';
