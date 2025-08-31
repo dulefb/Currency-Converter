@@ -1,1 +1,2 @@
-<p>dashboard works!</p>
+<button [routerLink]="['/login']" *ngIf="(user?.email==='')" class="dashboard-link" routerLinkActive="active">Log in</button>
+<button [routerLink]="['/signin']" *ngIf="(user?.email==='')" class="dashboard-link" routerLinkActive="active">Sign in</button>

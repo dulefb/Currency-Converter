@@ -5,13 +5,21 @@ import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
+import { userReducer } from './store/reducers/user.reducer';
+import { provideEffects } from '@ngrx/effects'
+import { AppState } from './app.state';
+import { provideHttpClient } from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideClientHydration(),
-    provideStore(),
-    provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() })
+    provideStore<AppState>({
+      userState:userReducer
+    }),
+    provideEffects([]),
+    provideHttpClient(),
+    provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
 ]
 };

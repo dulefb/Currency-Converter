@@ -49,12 +49,14 @@ export class UserController {
     }
 
     @Delete('delete/:id')
+    @UseGuards(LocalGuard)
     public async deleteUserByID(@Param('id') id:string){
         return await this.userService.deleteUserByID(parseInt(id));
     }
 
     @Put('update')
     @UsePipes(new ValidationPipe())
+    @UseGuards(LocalGuard)
     public async updateUser(@Body() user:UpdateUserDTO){
         return await this.userService.updateUser(user);
     }
