@@ -13,6 +13,16 @@ export const signinUserSuccess = createAction(
     props<{user:User}>()
 );
 
+export const loginUser = createAction(
+    '[User] login user',
+    props<{user:User}>()
+)
+
+export const loginUserSucces = createAction(
+    '[User] login user succes',
+    props<{user:User}>()
+)
+
 export const logoutUser = createAction(
     '[User] logout user'
 );

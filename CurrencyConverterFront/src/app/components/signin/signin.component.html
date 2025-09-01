@@ -1,11 +1,19 @@
 <div class="sign-in">
-<!-- <input type="name" [(ngModel)]="name" [formControl]="firstnameFormControl">
-<input type="lastname" [(ngModel)]="lastname" [formControl]="lastnameFormControl"/>
-<input type="email" [(ngModel)]="email"  [formControl]="emailFormControl"/>
-<input type="password"  [(ngModel)]="password" [formControl]="passwordFormControl"/> -->
-<input type="name" [(ngModel)]="name">
-<input type="lastname" [(ngModel)]="lastname"/>
-<input type="email" [(ngModel)]="email"/>
-<input type="password" [(ngModel)]="password"/>
-<button (click)="onClick()">Sign in</button>
+    <div class="sign-in-fields">
+        <div>
+            <label>Name:</label><input type="name" [(ngModel)]="name">
+        </div>
+        <div>
+            <label>Lastname:</label><input type="lastname" [(ngModel)]="lastname"/>
+        </div>
+        <div>
+            <label>Email:</label><input type="email" [(ngModel)]="email"/>
+        </div>
+        <div>
+            <label>Password:</label><input type="password" [(ngModel)]="password"/>
+        </div>
+    </div>
+    <div class="sign-in-button">
+        <button (click)="onClick()">Sign in</button>
+    </div>
 </div>

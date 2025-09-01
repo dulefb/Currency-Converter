@@ -5,12 +5,19 @@ import { Store } from '@ngrx/store';
 import { selectUser } from '../../store/selectors/user.selector';
 import { User } from '../../interfaces/user';
 import { CommonModule } from '@angular/common';
+import { } from '@angular/material';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
     selector: 'app-dashboard',
     imports: [
         RouterModule,
-        CommonModule
+        CommonModule,
+        MatButtonModule, 
+        MatDividerModule, 
+        MatIconModule
     ],
     templateUrl: './dashboard.component.html',
     styleUrl: './dashboard.component.css'

@@ -1,2 +1,45 @@
-<button [routerLink]="['/login']" *ngIf="(user?.email==='')" class="dashboard-link" routerLinkActive="active">Log in</button>
-<button [routerLink]="['/signin']" *ngIf="(user?.email==='')" class="dashboard-link" routerLinkActive="active">Sign in</button>
+<div class="dashboard">
+    <div class="dashboard-app-name">
+        <label>CURRENCY CONVERTER</label>
+    </div>
+    <div class="dashboard-link-list">
+        <button [routerLink]="['/exchange']"
+        class="dashboard-link" 
+        routerLinkActive="active" 
+        matButton 
+        matButton="filled">
+            Exchange
+        </button>
+
+        <button [routerLink]="['/conversion-history']"
+        class="dashboard-link" 
+        *ngIf="(user?.email==='')" 
+        routerLinkActive="active" 
+        matButton 
+        matButton="filled">
+            Conversion history
+        </button>
+
+        <button [routerLink]="['/login']" 
+        *ngIf="(user?.email==='')" 
+        class="dashboard-link" 
+        routerLinkActive="active" 
+        matButton 
+        matButton="filled">
+            Log in
+        </button>
+
+        <button [routerLink]="['/signin']" 
+        *ngIf="(user?.email==='')" 
+        class="dashboard-link" 
+        routerLinkActive="active" 
+        matButton 
+        matButton="filled">
+            Sign in
+        </button>
+    </div>
+
+    <div class="dashboard-account">
+        <button matFab extended><mat-icon>account_circle</mat-icon><label>Account name</label></button>
+    </div>
+</div>

@@ -8,7 +8,8 @@ import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { userReducer } from './store/reducers/user.reducer';
 import { provideEffects } from '@ngrx/effects'
 import { AppState } from './app.state';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withFetch } from '@angular/common/http';
+import { UserEffects } from './store/effects/user.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -18,8 +19,8 @@ export const appConfig: ApplicationConfig = {
     provideStore<AppState>({
       userState:userReducer
     }),
-    provideEffects([]),
-    provideHttpClient(),
+    provideEffects([UserEffects]),
+    provideHttpClient(withFetch()),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
 ]
 };
