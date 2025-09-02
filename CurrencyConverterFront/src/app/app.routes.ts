@@ -6,6 +6,10 @@ import { ConversionsComponent } from './components/conversions/conversions.compo
 
 export const routes: Routes = [
     {
+        path:'',
+        component:ExchangeOfficeComponent
+    },
+    {
         path: 'signin',
         component: SigninComponent,
     },

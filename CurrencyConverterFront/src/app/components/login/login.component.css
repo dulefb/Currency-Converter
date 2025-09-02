@@ -7,8 +7,8 @@
     background-color: white;
 }
 
-.log-in-fields > div {
+mat-form-field {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     justify-content: space-between;
 }

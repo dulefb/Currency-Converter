@@ -6,13 +6,19 @@
     height: 100vh;
 }
 
-.sign-in-fields > div {
+mat-form-field{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 23%;
+    width: 100%;
+}
+mat-form-field > div {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
 }
 
 .sign-in-button{
-    background-color: rgb(162, 162, 250);
     color: white;
 }

@@ -1,16 +1,37 @@
 
-<div class="log-in">
+<form class="log-in">
     <div class="log-in-fields">
-        <!--<input type="email" [(ngModel)]="email"  [formControl]="emailFormControl"/>
-        <input type="password"  [(ngModel)]="password" [formControl]="passwordFormControl"/> -->
-        <div>
-            <label>Email:</label><input type="email" [(ngModel)]="email"/>
-            </div>
-        <div>
-            <label>Password:</label><input type="password" [(ngModel)]="password"/>
-        </div>
+        <mat-form-field>
+            <mat-label>Email:</mat-label>
+            <input type="email" matInput placeholder="Email" [formControl]="emailFormControl"/>
+            @if (emailFormControl.hasError('email') && !emailFormControl.hasError('required')) {
+                <mat-error>Please enter a valid email</mat-error>
+            }
+            @if (emailFormControl.hasError('required')){
+                <mat-error>Email is <strong>required</strong></mat-error>
+            }
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Password:</mat-label>
+            <input [type]="hide ? 'password' : 'text'" matInput placeholder="Password" [formControl]="passwordFormControl"/>
+            <button
+            matIconButton
+            matSuffix
+            (click)="clickEvent()"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hide"
+            >
+                <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+            @if (passwordFormControl.hasError('minlength') && !emailFormControl.hasError('required')) {
+                <mat-error>Length of password must be minimum 8 characters</mat-error>
+            }
+            @if (emailFormControl.hasError('required')){
+                <mat-error>Password is <strong>required</strong></mat-error>
+            }
+        </mat-form-field>
     </div>
     <div class="log-in-button">
-        <button (click)="onClick()">Log in</button>
+        <button (click)="onClick()" matButton="elevated">Log in</button>
     </div>
-</div>
+</form>
