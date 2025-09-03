@@ -9,7 +9,7 @@ import { FormsModule } from '@angular/forms';
     imports: [
       RouterOutlet, 
       DashboardComponent,
-      FormsModule
+      FormsModule,
     ],
     templateUrl: './app.component.html',
     styleUrl: './app.component.css'

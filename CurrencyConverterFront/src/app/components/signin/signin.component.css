@@ -13,6 +13,11 @@ mat-form-field{
     height: 23%;
     width: 100%;
 }
+
+mat-mdc-text-field-wrapper{
+    border-radius: 13px;
+}
+
 mat-form-field > div {
     display: flex;
     flex-direction: row;

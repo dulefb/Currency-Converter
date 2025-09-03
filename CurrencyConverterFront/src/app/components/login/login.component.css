@@ -4,11 +4,11 @@
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background-color: white;
 }
 
 mat-form-field {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    border-radius: 2px;
 }

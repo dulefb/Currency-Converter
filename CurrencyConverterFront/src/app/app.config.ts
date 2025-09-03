@@ -10,6 +10,7 @@ import { provideEffects } from '@ngrx/effects'
 import { AppState } from './app.state';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { UserEffects } from './store/effects/user.effects';
+import { provideServerRendering } from '@angular/ssr';
 
 export const appConfig: ApplicationConfig = {
   providers: [
