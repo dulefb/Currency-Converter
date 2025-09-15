@@ -1,4 +1,37 @@
-<p>exchange-office works!</p>
 
-<button (click)="connectSocket()">Connect</button>
-<button (click)="disconnectSocket()">Disconnect</button>
+<div class="exchange-form">
+
+    <form>
+        <div class="just-below-form">
+            <div class="exchange-form-select-currencies">
+                <mat-form-field>
+                    <mat-label>Select Base currency</mat-label>
+                    <mat-select [(value)]="selectedFromBase">
+                        <mat-option>None</mat-option>
+                        <mat-option *ngFor="let value of values" [value]="value.code">{{value.code}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field>
+                    <mat-label>Select desired currency</mat-label>
+                    <mat-select [(value)]="selectedTo">
+                        <mat-option>None</mat-option>
+                        <mat-option *ngFor="let value of values" [value]="value.code">{{value.code}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div class="exchange-form-show-values">
+                <mat-form-field class="from-amount">
+                    <mat-label>Enter amount</mat-label>
+                    <input matInput type="number" placeholder="fromAmount" [(ngModel)]="fromAmount" name="fromAmount" [formControl]="fromFormControl"/>
+                </mat-form-field>
+                <mat-form-field class="to-amount">
+                    <mat-label>Exchange amount</mat-label>
+                    <input matInput type="number" placeholder="toAmount" [(ngModel)]="exchangedAmount" name="exchangedAmount" [formControl]="toFormControl"/>
+                </mat-form-field>
+            </div>
+            <div class="exchange-button">
+                <button matButton="filled">Exchange</button>
+            </div>
+        </div>
+    </form>
+</div>
