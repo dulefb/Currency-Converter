@@ -13,7 +13,7 @@
 
         <button [routerLink]="['/conversion-history']"
         class="dashboard-link" 
-        *ngIf="(user?.email==='')" 
+        *ngIf="(user?.email!=='')" 
         routerLinkActive="active" 
         matButton 
         matButton="filled">
@@ -36,6 +36,16 @@
         matButton 
         matButton="filled">
             Sign in
+        </button>
+
+        <button [routerLink]="['/']" 
+        *ngIf="(user?.email!=='')"
+        (click)="onLogout()"
+        class="dashboard-link" 
+        routerLinkActive="active" 
+        matButton 
+        matButton="filled">
+            Log out
         </button>
     </div>
 

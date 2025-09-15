@@ -17,6 +17,7 @@ form{
 
 .exchange-button > button{
     width: 60%;
+    background-color: rgb(14, 14, 93)!important;
 }
 
 .just-below-form{

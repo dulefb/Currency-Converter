@@ -8,6 +8,8 @@ import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
+import { User } from '../../interfaces/user';
+import * as UserActions from '../../store/actions/user.action';
 
 @Component({
     selector: 'app-login',
@@ -35,8 +37,17 @@ export class LoginComponent {
     passwordFormControl = new FormControl('',[Validators.required,Validators.minLength(8)]);
 
     onClick(){
-        console.log(this.emailFormControl.value);
-        console.log(this.passwordFormControl.value);
+        const user:User = {
+            id: null,
+            name: null,
+            lastname: null,
+            email: this.emailFormControl.value,
+            password: this.passwordFormControl.value,
+            conversions: undefined,
+            created_at: undefined
+        }
+
+        this.store.dispatch(UserActions.loginUser({user}));
     }
 
     clickEvent(){

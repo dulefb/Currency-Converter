@@ -16,7 +16,8 @@ export class AuthController {
     }
     
     @Post('login')
-    @UseGuards(LocalGuard)
+    // @UseGuards(LocalGuard)
+    @UsePipes(new ValidationPipe())
     async login(@Request() req, @Body() authUser: AuthUserDTO){
 
         //nije potrebno da se validira user, LocalGurad invokuje LocalStrategy koji ce sam da validira usera.

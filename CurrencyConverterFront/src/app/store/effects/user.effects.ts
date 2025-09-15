@@ -5,6 +5,7 @@ import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { merge, mergeMap, map, catchError, tap } from "rxjs";
 import { HttpErrorResponse } from "@angular/common/http";
 import { Router } from "@angular/router";
+import { createAction } from "@ngrx/store";
 
 
 @Injectable()
@@ -23,36 +24,50 @@ export class UserEffects{
             ofType(UserActions.signinUser),
             mergeMap((action)=>this.userService.signupUser(action.user).pipe(
                 map(value=>{
-                    if(value.token)
+                    if(!value.status){
+                        alert(value.message);
+                        throw new Error(value.message);
+                    }
+
+                    if(value.token){
+                        alert(value.message);
                         sessionStorage.setItem('Bearer',value.token);
+                    }
 
                     return UserActions.signinUserSuccess({user:value.body});
                 }),
-                catchError((value:HttpErrorResponse)=>{throw new Error(value.error.message)})
+                catchError((value)=>{throw new Error(value)})
             )),
-            // tap(()=>{
-            //     this.router.navigateByUrl('/');
-            //     alert('Login succes');
-            // })
+            tap(()=>{
+                this.router.navigateByUrl('/');
+                alert('Sign in succes');
+            })
         )
     });
 
     loginUser = createEffect(()=>{
         return this.action$.pipe(
-            ofType(UserActions.signinUser),
+            ofType(UserActions.loginUser),
             mergeMap((action)=>this.userService.loginUser(action.user).pipe(
                 map(value=>{
-                    if(value.token)
-                        sessionStorage.setItem('Bearer',value.token);
+                    if(!value.status){
+                        alert(value.message);
+                        throw new Error(value.message);
+                    }
 
-                    return UserActions.signinUserSuccess({user:value.body});
+                    if(value.token){
+                        alert(value.message);
+                        sessionStorage.setItem('Bearer',value.token);
+                    }
+
+                    return UserActions.loginUserSucces({user:value.body});
                 }),
-                catchError((value:HttpErrorResponse)=>{throw new Error(value.error.message)})
+                catchError((value)=>{throw new Error(value)})
             )),
-            // tap(()=>{
-            //     this.router.navigateByUrl('/');
-            //     alert('Login succes');
-            // })
+            tap(()=>{
+                this.router.navigateByUrl('/');
+                alert('Login succes');
+            })
         )
     });
 

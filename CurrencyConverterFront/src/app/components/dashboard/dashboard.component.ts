@@ -9,7 +9,7 @@ import { } from '@angular/material';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
-
+import * as UserActions from '../../store/actions/user.action';
 @Component({
     selector: 'app-dashboard',
     imports: [
@@ -33,5 +33,9 @@ export class DashboardComponent implements OnInit{
         this.store.select(selectUser).subscribe(next=>{
             this.user=next;
         });
+    }
+
+    onLogout() {
+        this.store.dispatch(UserActions.logoutUser());
     }
 }

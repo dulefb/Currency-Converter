@@ -27,7 +27,14 @@ export const userReducer = createReducer(
             user
         };
     }),
+    on(UserActions.loginUserSucces,(state,{user})=>{
+        return {
+            ...state,
+            user
+        }
+    }),
     on(UserActions.logoutUser,(state)=>{
+        sessionStorage.removeItem('Bearer');
         return initialState;
     })
 );
