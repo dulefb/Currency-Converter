@@ -9,12 +9,13 @@ import { Repository } from 'typeorm';
 import { ExchangeRates } from 'src/entities/exchangerates.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateRatesDTO } from './dto/createRatesDTO';
+import { Currencies } from 'src/entities/currencies.entity';
 
 @Injectable()
 export class ExchangeRatesService {
 
-    private latestRates:any = null;
-    private currencies:any = null;
+    private latestRates:ExchangeRates[] = null;
+    private currencies:Currencies[] = null;
     private readonly logger = new Logger(ExchangeRatesService.name);
 
     constructor(private httpService: HttpService,

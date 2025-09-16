@@ -35,10 +35,17 @@ export class RatesGateway implements OnGatewayConnection,OnGatewayDisconnect{
   }
 
   @Cron(CronExpression.EVERY_MINUTE)
-  @SubscribeMessage('data-listen')
-  emitData(clientId:Socket,data:any){
-    this.server.emit('data-listen',{
-      cachedRates: this.exchangeRatesService.getCachedRates(),
+  @SubscribeMessage('data-listen-rates')
+  emitDataRates(clientId:Socket,data:any){
+    this.server.emit('data-listen-rates',{
+      cachedRates: this.exchangeRatesService.getCachedRates()
+    });
+  }
+
+  @Cron(CronExpression.EVERY_MINUTE)
+  @SubscribeMessage('data-listen-currencies')
+  emitDataCurrencies(clientId:Socket,data:any){
+    this.server.emit('data-listen-currencies',{
       cachedCurrencies: this.exchangeRatesService.getCachedCurrencies()
     });
   }

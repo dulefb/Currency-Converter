@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Currencies } from 'src/entities/currencies.entity';
 import { DeleteResult, Repository } from 'typeorm';
 import { CreateCurrencyDTO } from './dto/createCurrencyDTO';
+import { MessageBody } from 'src/auth/dto/messageBodyDTO';
 
 @Injectable()
 export class CurrenciesService {
@@ -12,7 +13,12 @@ export class CurrenciesService {
     }
 
     public async getAll(){
-        return await this.repo.find();
+        const allCurrencies = await this.repo.find();
+        if(!allCurrencies){
+            return new MessageBody('Currencies not found...',false,HttpStatus.NOT_FOUND,null);
+        }
+
+        return new MessageBody('Currencies found successfully',true,HttpStatus.ACCEPTED,allCurrencies);
     }
 
     // //may not be needed, if upsert does all...

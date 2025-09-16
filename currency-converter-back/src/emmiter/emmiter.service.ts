@@ -13,6 +13,6 @@ export class EmmiterService {
 
     handleData(){
         const data = this.exchangeRates.getCachedRates();
-        this.ratesGateway.emitData(null,data);
+        this.ratesGateway.emitDataCurrencies(null,data);
     }
 }

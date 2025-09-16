@@ -11,6 +11,9 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatInputModule} from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { AppState } from '../../app.state';
+import { Store } from '@ngrx/store';
+import { selectAllCurrencies } from '../../store/selectors/currency.selector';
 
 @Component({
     selector: 'app-exchange-office',
@@ -30,22 +33,10 @@ import { MatCardModule } from '@angular/material/card';
 export class ExchangeOfficeComponent implements OnInit, OnDestroy{
 
   message: any;
-  values:Currencies[]=[
-    {
-      id:1,
-      code:'AAA',
-      name:'AaaaAAaaa aaaaa',
-      created_at:new Date(Date.now())
-    },
-    {
-      id:2,
-      code:'BBB',
-      name:'BbbbBbb bb',
-      created_at:new Date(Date.now())
-    }
-  ];
   fromAmount=0;
   exchangedAmount=0;
+  values:Currencies[]=[];
+
   selectedFromBase: Currencies={
     id: 0,
     code: '',
@@ -62,12 +53,14 @@ export class ExchangeOfficeComponent implements OnInit, OnDestroy{
   fromFormControl = new FormControl('Enter amount',[]);
   toFormControl = new FormControl('Exchanged amount',[]);
 
-  constructor(private socketService: SocketService) {
+  constructor(private socketService: SocketService,private store:Store<AppState>) {
 
   }
 
   ngOnInit() {
-    
+    this.store.select(selectAllCurrencies).subscribe(next=>{
+      console.log(next);
+    })
   }
   
   ngOnDestroy(): void {

@@ -11,6 +11,8 @@ import { AppState } from './app.state';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { UserEffects } from './store/effects/user.effects';
 import { provideServerRendering } from '@angular/ssr';
+import { currencyReducer } from './store/reducers/currency.reducer';
+import { CurrencyEffects } from './store/effects/currency.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -18,9 +20,10 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideClientHydration(),
     provideStore<AppState>({
-      userState:userReducer
+      userState:userReducer,
+      currencyState:currencyReducer
     }),
-    provideEffects([UserEffects]),
+    provideEffects([UserEffects,CurrencyEffects]),
     provideHttpClient(withFetch()),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
 ]

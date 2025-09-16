@@ -2,6 +2,7 @@ import { ApplicationRef, Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { io, Socket } from 'socket.io-client';
 import { Observable } from 'rxjs';
 import { isPlatformBrowser } from '@angular/common';
+import { Currencies } from '../interfaces/currencies';
 
 @Injectable({
   providedIn: 'root'
@@ -26,20 +27,20 @@ export class SocketService {
     }
   }
 
-  listenForData(): Observable<any> {
+  listenForDataRates(): Observable<any> {
     return new Observable((observer) => {
       if(this.socket){
-        this.socket.on('data-listen', (data) => {
+        this.socket.on('data-listen-rates', (data) => {
           observer.next(data);
         });
       }
     });
   }
 
-  listenForPushNo(): Observable<any>{
-    return new Observable((observer)=>{
+  listenForDataCurrencies(): Observable<Currencies[]> {
+    return new Observable((observer) => {
       if(this.socket){
-        this.socket.on('pushNo1',(data)=>{
+        this.socket.on('data-listen-currencies', (data) => {
           observer.next(data);
         });
       }

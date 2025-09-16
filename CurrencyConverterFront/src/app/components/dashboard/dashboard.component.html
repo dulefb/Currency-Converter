@@ -11,6 +11,14 @@
             Exchange
         </button>
 
+        <button [routerLink]="['/currencies']"
+        class="dashboard-link" 
+        routerLinkActive="active" 
+        matButton 
+        matButton="filled">
+            Currency table
+        </button>
+
         <button [routerLink]="['/conversion-history']"
         class="dashboard-link" 
         *ngIf="(user?.email!=='')" 
@@ -50,6 +58,13 @@
     </div>
 
     <div class="dashboard-account">
-        <button matFab extended><mat-icon>account_circle</mat-icon><label>Account name</label></button>
+        <button matFab extended><mat-icon>account_circle</mat-icon><label>
+            @if(user?.email){
+                {{user?.name}} {{user?.lastname}}
+            }
+            @else{
+              Account name  
+            }
+        </label></button>
     </div>
 </div>
