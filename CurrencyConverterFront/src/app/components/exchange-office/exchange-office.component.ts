@@ -14,6 +14,7 @@ import { MatCardModule } from '@angular/material/card';
 import { AppState } from '../../app.state';
 import { Store } from '@ngrx/store';
 import { selectAllCurrencies } from '../../store/selectors/currency.selector';
+import * as CurrencyActions from "../../store/actions/currency.action";
 
 @Component({
     selector: 'app-exchange-office',
@@ -58,7 +59,11 @@ export class ExchangeOfficeComponent implements OnInit, OnDestroy{
   }
 
   ngOnInit() {
+    this.store.dispatch(CurrencyActions.loadCurrencies());
     this.store.select(selectAllCurrencies).subscribe(next=>{
+      this.values=next;
+    });
+    this.socketService.listenForDataRates().subscribe(next=>{
       console.log(next);
     })
   }
