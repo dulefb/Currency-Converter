@@ -37,7 +37,7 @@ export class SocketService {
     });
   }
 
-  listenForDataCurrencies(): Observable<Currencies[]> {
+  listenForDataCurrencies(): Observable<any> {
     return new Observable((observer) => {
       if(this.socket){
         this.socket.on('data-listen-currencies', (data) => {

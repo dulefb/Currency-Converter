@@ -36,7 +36,7 @@ export class ExchangeRatesService {
                 name:<string>value[1],
             }));
             this.currService.updateCurrencies(arrayOfCurrencies)
-            this.currencies = response.data;
+            this.currencies = (await this.currService.getAll()).body;
         }
         catch(err){
             this.logger.error(err);
@@ -47,13 +47,13 @@ export class ExchangeRatesService {
     async updateRates(){
         try{
             const response = await firstValueFrom(this.httpService.get(config.currencyApi+"v1/latest"));
-            this.latestRates = response.data;
             const arrayOfRatesWithEuroBase:CreateRatesDTO[] = await Object.entries(response.data.rates).map((value)=>({
                 base:<string>response.data.base,
                 target:value[0],
                 rate:parseFloat((<number>value[1]).toFixed(3)),
             }));
             await this.repo.save(arrayOfRatesWithEuroBase);
+            this.latestRates = await this.getRatesFromToday();
         }
         catch(err){
             this.logger.log(err);
@@ -110,6 +110,7 @@ export class ExchangeRatesService {
             const response = await this.repo
                                     .createQueryBuilder('exchange_rates')
                                     .where("DATE(exchange_rates.created_at)= :date",{date:new Date().toISOString().split("T")[0]})
+                                    .take(30)
                                     .getMany();
             return response;
         }

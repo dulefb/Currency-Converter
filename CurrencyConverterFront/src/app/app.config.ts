@@ -13,6 +13,8 @@ import { UserEffects } from './store/effects/user.effects';
 import { provideServerRendering } from '@angular/ssr';
 import { currencyReducer } from './store/reducers/currency.reducer';
 import { CurrencyEffects } from './store/effects/currency.effects';
+import { ratesReducer } from './store/reducers/rates.reducer';
+import { RatesEffects } from './store/effects/rates.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -21,9 +23,10 @@ export const appConfig: ApplicationConfig = {
     provideClientHydration(),
     provideStore<AppState>({
       userState:userReducer,
-      currencyState:currencyReducer
+      currencyState:currencyReducer,
+      ratesState:ratesReducer,
     }),
-    provideEffects([UserEffects,CurrencyEffects]),
+    provideEffects([UserEffects,CurrencyEffects,RatesEffects]),
     provideHttpClient(withFetch()),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
 ]

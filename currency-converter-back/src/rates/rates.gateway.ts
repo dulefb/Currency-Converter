@@ -34,7 +34,8 @@ export class RatesGateway implements OnGatewayConnection,OnGatewayDisconnect{
     return 'Hello world!';
   }
 
-  @Cron(CronExpression.EVERY_MINUTE)
+  // @Cron(CronExpression.EVERY_MINUTE)
+  @Cron(CronExpression.EVERY_10_SECONDS)
   @SubscribeMessage('data-listen-rates')
   emitDataRates(clientId:Socket,data:any){
     this.server.emit('data-listen-rates',{
@@ -42,7 +43,8 @@ export class RatesGateway implements OnGatewayConnection,OnGatewayDisconnect{
     });
   }
 
-  @Cron(CronExpression.EVERY_MINUTE)
+  // @Cron(CronExpression.EVERY_MINUTE)
+  @Cron(CronExpression.EVERY_10_SECONDS)
   @SubscribeMessage('data-listen-currencies')
   emitDataCurrencies(clientId:Socket,data:any){
     this.server.emit('data-listen-currencies',{

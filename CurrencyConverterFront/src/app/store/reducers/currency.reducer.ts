@@ -24,6 +24,7 @@ export const {
 export const currencyReducer = createReducer(
     initialState,
     on(CurrencyActions.loadCurrenciesSucces,(state,{array})=>{
+        // console.log(array);
         return adapter.upsertMany(array,state);
     }),
 );  

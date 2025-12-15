@@ -28,7 +28,8 @@ export class CurrencyEffects{
                             alert(value.message);
                             throw new Error(value.message);
                         }
-                        return CurrencyActions.loadCurrenciesSucces({array:value.body});
+                        console.log(value);
+                        return CurrencyActions.loadCurrenciesSucces({array:value.body.cachedCurrencies});
                     }),
                     catchError((value)=>{throw new Error(value)})
                 ))

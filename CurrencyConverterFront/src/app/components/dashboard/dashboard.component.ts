@@ -37,7 +37,7 @@ export class DashboardComponent implements OnInit{
         });
         this.socketService.listenForDataCurrencies()
             .subscribe(next=>{
-                this.store.dispatch(CurrencyActions.loadCurrenciesSucces({array:next}));
+                this.store.dispatch(CurrencyActions.loadCurrenciesSucces({array:next.cachedCurrencies}));
             });
     }
 

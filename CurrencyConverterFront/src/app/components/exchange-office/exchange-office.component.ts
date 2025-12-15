@@ -15,6 +15,10 @@ import { AppState } from '../../app.state';
 import { Store } from '@ngrx/store';
 import { selectAllCurrencies } from '../../store/selectors/currency.selector';
 import * as CurrencyActions from "../../store/actions/currency.action";
+import * as RatesActions from "../../store/actions/rates.action";
+import { ExchangeRates } from '../../interfaces/exchange-rates';
+import { selectAllRates, selectBaseCurrencyRates, selectRatesState } from '../../store/selectors/rates.selector';
+import { RatesDto } from '../../interfaces/rates.dto';
 
 @Component({
     selector: 'app-exchange-office',
@@ -37,19 +41,11 @@ export class ExchangeOfficeComponent implements OnInit, OnDestroy{
   fromAmount=0;
   exchangedAmount=0;
   values:Currencies[]=[];
+  rates:ExchangeRates[]=[];
+  baseCurrencyRates:RatesDto[]=[];
 
-  selectedFromBase: Currencies={
-    id: 0,
-    code: '',
-    name: '',
-    created_at: new Date(Date.now())
-  };
-  selectedTo: Currencies={
-    id: 0,
-    code: '',
-    name: '',
-    created_at: new Date(Date.now())
-  };
+  selectedFromBase: string='';
+  selectedTo: string = '';
 
   fromFormControl = new FormControl('Enter amount',[]);
   toFormControl = new FormControl('Exchanged amount',[]);
@@ -59,12 +55,17 @@ export class ExchangeOfficeComponent implements OnInit, OnDestroy{
   }
 
   ngOnInit() {
-    this.store.dispatch(CurrencyActions.loadCurrencies());
     this.store.select(selectAllCurrencies).subscribe(next=>{
       this.values=next;
     });
+    this.store.select(selectAllRates).subscribe(next=>{
+      this.rates=next;
+    });
+    this.store.select(selectBaseCurrencyRates).subscribe(next=>{
+      this.baseCurrencyRates=next;
+    })
     this.socketService.listenForDataRates().subscribe(next=>{
-      console.log(next);
+      this.store.dispatch(RatesActions.loadRatesSuccess({array:next.cachedRates}))
     })
   }
   
@@ -78,6 +79,34 @@ export class ExchangeOfficeComponent implements OnInit, OnDestroy{
 
   disconnectSocket(){
     // this.socketService.disconnectSocket();
+  }
+
+  onClickShowRates(){
+    // console.log('rates:',this.rates);
+    // console.log('currencies',this.values);
+    console.log('baseRates',this.baseCurrencyRates);
+  }
+  
+  onSelectGetRatesWithBaseCurrency(){
+    this.store.dispatch(RatesActions.loadRatesWithBase({code:this.selectedFromBase}));
+    this.onFromAmountInput();
+  }
+
+  onFromAmountInput(){
+    // if(!this.selectedFromBase || this.selectedFromBase.length<3){
+    //   alert('You have to select a base currency.');
+    //   return;
+    // }
+    // if(!this.selectedTo || this.selectedTo.length<3){
+    //   alert('You have to select a targer currency.');
+    //   return;
+    // }
+
+    let rate = this.baseCurrencyRates.find(value=>value.base===this.selectedFromBase && value.target===this.selectedTo)?.rate
+    if(rate)
+      this.exchangedAmount = this.fromAmount * rate;
+    else
+      this.exchangedAmount = 0;
   }
 
 }
